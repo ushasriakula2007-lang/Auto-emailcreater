@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Letter Creator</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+body{
+background:linear-gradient(135deg,#4f46e5,#06b6d4);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+.container{
+width:100%;
+max-width:900px;
+background:#fff;
+padding:20px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#4f46e5;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+input,select,textarea{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+textarea{
+height:100px;
+resize:none;
+}
+button{
+padding:10px 18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin:8px 5px 0 0;
+font-size:15px;
+color:white;
+background:#4f46e5;
+}
+button:hover{
+background:#3730a3;
+}
+#output{
+margin-top:20px;
+padding:20px;
+border:2px dashed #999;
+border-radius:10px;
+background:#f9f9f9;
+white-space:pre-wrap;
+line-height:1.7;
+}
+@media(max-width:700px){
+.grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📝 Auto Letter Creator</h1>
+
+<div class="grid">
+
+<input type="text" id="sender" placeholder="Your Name">
+
+<input type="text" id="receiver" placeholder="Recipient Name">
+
+<input type="text" id="designation" placeholder="Recipient Designation">
+
+<input type="text" id="company" placeholder="Company / Organization">
+
+<select id="type">
+<option>Job Application</option>
+<option>Leave Letter</option>
+<option>Complaint Letter</option>
+<option>Permission Letter</option>
+<option>Resignation Letter</option>
+<option>Appreciation Letter</option>
+<option>Custom Letter</option>
+</select>
+
+<input type="text" id="subject" placeholder="Subject">
+
+</div>
+
+<br>
+
+<textarea id="details" placeholder="Enter purpose/details..."></textarea>
+
+<br>
+
+<button onclick="generateLetter()">Generate Letter</button>
+
+<button onclick="copyLetter()">Copy</button>
+
+<button onclick="window.print()">Print</button>
+
+<button onclick="clearForm()">Clear</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function generateLetter(){
+
+let sender=document.getElementById("sender").value;
+let receiver=document.getElementById("receiver").value;
+let designation=document.getElementById("designation").value;
+let company=document.getElementById("company").value;
+let type=document.getElementById("type").value;
+let subject=document.getElementById("subject").value;
+let details=document.getElementById("details").value;
+
+let body="";
+
+switch(type){
+
+case "Job Application":
+body="I am writing to apply for the position in your organization. I believe my skills and dedication will contribute effectively to your team. "+details;
+break;
+
+case "Leave Letter":
+body="I kindly request leave due to the following reason: "+details+". I assure you that I will complete my pending work.";
+break;
+
+case "Complaint Letter":
+body="I would like to bring the following issue to your attention: "+details+". Kindly resolve this issue as soon as possible.";
+break;
+
+case "Permission Letter":
+body="I respectfully request your permission regarding the following: "+details+". I hope you will consider my request.";
+break;
+
+case "Resignation Letter":
+body="Please accept this letter as my formal resignation. "+details+". Thank you for your support during my tenure.";
+break;
+
+case "Appreciation Letter":
+body="I sincerely appreciate your efforts and support. "+details+". Thank you for your valuable contribution.";
+break;
+
+default:
+body=details;
+
+}
+
+let today=new Date().toLocaleDateString();
+
+let letter=
+today+"\n\n"+
+"From:\n"+sender+"\n\n"+
+"To:\n"+receiver+"\n"+designation+"\n"+company+"\n\n"+
+"Subject: "+subject+"\n\n"+
+"Dear "+receiver+",\n\n"+
+body+
+"\n\nThank you.\n\nYours sincerely,\n"+sender;
+
+document.getElementById("output").textContent=letter;
+
+}
+
+function copyLetter(){
+
+let text=document.getElementById("output").textContent;
+
+navigator.clipboard.writeText(text);
+
+alert("Letter copied!");
+
+}
+
+function clearForm(){
+
+document.querySelectorAll("input,textarea").forEach(e=>e.value="");
+
+document.getElementById("output").innerHTML="";
+
+}
+
+</script>
+
+</body>
+  </html>
